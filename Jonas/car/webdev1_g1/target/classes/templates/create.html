@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Car</title>
+    <style>
+        body {
+            background-color: #e9fff0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        /* Sidebar form */
+        .form-container {
+            background: #c7f5d9;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 12px rgba(0, 128, 0, 0.2);
+            width: 350px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #2e8b57;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #b6e8c7;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2e8b57;
+            box-shadow: 0 0 5px rgba(46, 139, 87, 0.5);
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 12px;
+            margin-top: -5px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        button {
+            background: #2e8b57;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px 5px 0 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #256d46;
+            transform: scale(1.05);
+        }
+
+        .cancel-btn {
+            background: #aaa;
+            color: #fff;
+        }
+
+        .cancel-btn:hover {
+            background: #888;
+        }
+
+        /* Right side (empty space / preview area) */
+        .preview {
+            flex: 1;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1>Add New Car</h1>
+    <form th:action="@{/save}" method="post" th:object="${car}">
+        <input type="text" th:field="*{make}" placeholder="Make" required>
+        <p class="error" th:if="${#fields.hasErrors('make')}" th:errors="*{make}"></p>
+
+        <input type="text" th:field="*{model}" placeholder="Model" required>
+        <p class="error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></p>
+
+        <input type="number" th:field="*{year}" placeholder="Year" required>
+        <p class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></p>
+
+        <input type="text" th:field="*{color}" placeholder="Color" required>
+        <p class="error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}"></p>
+
+        <input type="text" th:field="*{bodyType}" placeholder="Body Type">
+        <p class="error" th:if="${#fields.hasErrors('bodyType')}" th:errors="*{bodyType}"></p>
+
+        <input type="text" th:field="*{engineType}" placeholder="Engine Type" required>
+        <p class="error" th:if="${#fields.hasErrors('engineType')}" th:errors="*{engineType}"></p>
+
+        <input type="text" th:field="*{licensePlate}" placeholder="License Plate" required>
+        <p class="error" th:if="${#fields.hasErrors('licensePlate')}" th:errors="*{licensePlate}"></p>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/}">
+            <button type="button" class="cancel-btn">Cancel</button>
+        </a>
+    </form>
+</div>
+
+<!-- Empty preview space (optional future use, e.g. car list/preview) -->
+<div class="preview"></div>
+</body>
+</html>
+
+
+
+
